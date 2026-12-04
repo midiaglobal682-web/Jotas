@@ -22,19 +22,32 @@ export function LocationSection() {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        gsap.utils.toArray<HTMLElement>('[data-loc-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 22,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 90%',
-              once: true,
-            },
-          });
+        gsap.from('[data-loc-left]', {
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '[data-loc-left-group]',
+            start: 'top 90%',
+            once: true,
+          },
+        });
+
+        gsap.from('[data-loc-card]', {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '[data-loc-right-group]',
+            start: 'top 90%',
+            once: true,
+          },
         });
       }, section);
 
@@ -63,8 +76,8 @@ export function LocationSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Coluna Esquerda: Título, Endereço em Destaque e Ações */}
-          <div data-loc-reveal className="space-y-8 lg:col-span-7">
-            <div className="space-y-4">
+          <div data-loc-left-group className="space-y-8 lg:col-span-7">
+            <div data-loc-left className="space-y-4">
               <p className="text-xs font-medium tracking-[0.26em] text-[#E5A01D] uppercase">
                 Localização e Funcionamento
               </p>
@@ -75,7 +88,7 @@ export function LocationSection() {
             </div>
 
             {/* Endereço em destaque editorial */}
-            <div className="border-y border-white/[0.08] py-7 sm:py-8">
+            <div data-loc-left className="border-y border-white/[0.08] py-7 sm:py-8">
               <div className="flex items-start gap-4">
                 <span
                   aria-hidden="true"
@@ -105,12 +118,15 @@ export function LocationSection() {
             </div>
 
             {/* Botões de Ação */}
-            <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div
+              data-loc-left
+              className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+            >
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-lg bg-[#E5A01D] px-7 py-3.5 text-sm font-bold tracking-wider text-[#0A0908] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f0b035] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D] sm:w-auto"
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl bg-[#E5A01D] px-6 py-3 text-sm font-bold tracking-wider text-[#0A0908] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f0b035] active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D] sm:w-auto"
               >
                 <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Abrir no Google Maps</span>
@@ -130,9 +146,12 @@ export function LocationSection() {
           </div>
 
           {/* Coluna Direita: Entregas Confirmadas & Cartão de Rota */}
-          <div data-loc-reveal className="space-y-6 lg:col-span-5">
+          <div data-loc-right-group className="space-y-6 lg:col-span-5">
             {/* Bloco de Entregas e Contato */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#0A0908] p-6 sm:p-8">
+            <div
+              data-loc-card
+              className="rounded-xl border border-white/[0.08] bg-[#0A0908] p-6 sm:p-8"
+            >
               <div className="flex items-start gap-3.5 border-b border-white/[0.08] pb-6">
                 <span
                   aria-hidden="true"
@@ -148,7 +167,8 @@ export function LocationSection() {
                     Sexta-feira, sábado e domingo
                   </p>
                   <p className="text-sm text-[#A8A095] sm:text-base">
-                    Entregas até <span className="font-semibold text-[#F5F2EB] tabular-nums">22h30</span>.
+                    Entregas até{' '}
+                    <span className="font-semibold text-[#F5F2EB] tabular-nums">22h30</span>.
                   </p>
                 </div>
               </div>
@@ -196,11 +216,12 @@ export function LocationSection() {
 
             {/* Cartão Visual de Rota para o Mapa */}
             <a
+              data-loc-card
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir endereço da JOTA'S Burger na Praça Expedicionários no Google Maps"
-              className="group relative block overflow-hidden rounded-xl border border-white/[0.08] bg-[#0A0908] p-6 transition-colors duration-200 hover:border-[#E5A01D]/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D]"
+              className="group relative block overflow-hidden rounded-xl border border-white/[0.08] bg-[#0A0908] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E5A01D]/50 active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D]"
             >
               {/* Malha arquitetônica abstrata */}
               <svg

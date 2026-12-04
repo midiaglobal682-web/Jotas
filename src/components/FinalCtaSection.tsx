@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function FinalCtaSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const [photoError, setPhotoError] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
@@ -22,39 +23,57 @@ export function FinalCtaSection() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: 'top 82%',
+            start: 'top 84%',
             once: true,
           },
-          defaults: { ease: 'power2.out' },
+          defaults: { ease: 'power3.out' },
         });
 
         tl.from('[data-cta-photo]', {
-          scale: 1.05,
+          scale: 1.06,
           opacity: 0,
-          duration: 0.9,
+          duration: 1.0,
           clearProps: 'transform,opacity',
         })
           .from(
             '[data-cta-text]',
             {
-              y: 22,
+              y: 20,
               opacity: 0,
               duration: 0.7,
               stagger: 0.08,
               clearProps: 'transform,opacity',
             },
-            '-=0.65'
+            '-=0.72'
           )
           .from(
             '[data-cta-button]',
             {
-              y: 18,
+              y: 14,
+              scale: 0.97,
               opacity: 0,
               duration: 0.6,
               clearProps: 'transform,opacity',
             },
-            '-=0.35'
+            '-=0.38'
           );
+
+        if (parallaxRef.current && window.innerWidth >= 1024) {
+          gsap.fromTo(
+            parallaxRef.current,
+            { yPercent: -2.5 },
+            {
+              yPercent: 3.5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top bottom',
+                end: 'bottom bottom',
+                scrub: true,
+              },
+            }
+          );
+        }
       }, section);
 
       return () => ctx.revert();
@@ -80,21 +99,26 @@ export function FinalCtaSection() {
       <div className="relative mx-auto flex max-w-[1440px] flex-col lg:grid lg:min-h-[640px] lg:grid-cols-12 lg:items-stretch">
         {/* Palco Fotográfico Protagonista (Topo no mobile, Esquerda no desktop) */}
         <div className="relative h-[40svh] min-h-[270px] max-h-[390px] w-full overflow-hidden bg-[#141210] lg:col-span-6 lg:h-auto lg:min-h-[640px] lg:max-h-none lg:bg-transparent xl:col-span-7">
-          {!photoError ? (
-            <img
-              data-cta-photo
-              src="/assets/aistudio/unnamed__4__1431837b.webp"
-              alt="Hambúrguer artesanal JOTA'S Burger com queijo derretido, bacon crocante, cebola roxa e alface"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              onError={() => setPhotoError(true)}
-              className="h-full w-full object-cover object-[55%_60%]"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#141210] text-sm text-[#A8A095]">
-              JOTA&apos;S Burger
-            </div>
-          )}
+          <div
+            ref={parallaxRef}
+            className="relative h-full w-full lg:absolute lg:inset-x-0 lg:-top-[3%] lg:h-[106%]"
+          >
+            {!photoError ? (
+              <img
+                data-cta-photo
+                src="/assets/aistudio/unnamed__4__1431837b.webp"
+                alt="Hambúrguer artesanal JOTA'S Burger com queijo derretido, bacon crocante, cebola roxa e alface"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={() => setPhotoError(true)}
+                className="h-full w-full object-cover object-[55%_60%]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-[#141210] text-sm text-[#A8A095]">
+                JOTA&apos;S Burger
+              </div>
+            )}
+          </div>
 
           {/* Máscaras graduais para fundir a foto ao fundo #0A0908 */}
           <div
@@ -157,8 +181,7 @@ export function FinalCtaSection() {
           <div data-cta-button className="mt-7">
             <WhatsAppButton
               href={whatsappHref}
-              size="lg"
-              fullWidthMobile
+              size="md"
               ariaLabel="Pedir pelo WhatsApp"
             />
           </div>

@@ -17,7 +17,7 @@ export function WhatsAppIcon({ className = 'h-4 w-4 shrink-0' }: { className?: s
 interface WhatsAppButtonProps {
   href: string;
   ariaLabel?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'hero' | 'md' | 'lg';
   fullWidthMobile?: boolean;
   className?: string;
 }
@@ -32,9 +32,16 @@ export function WhatsAppButton({
   const sizeClasses =
     size === 'sm'
       ? 'min-h-[40px] px-4 py-2 text-xs sm:text-sm gap-2'
-      : size === 'lg'
-        ? 'min-h-[54px] px-8 py-4 text-sm sm:text-base gap-2.5'
-        : 'min-h-[52px] px-7 py-3.5 text-sm gap-2.5';
+      : size === 'hero'
+        ? 'min-h-[44px] sm:min-h-[46px] px-6 py-2.5 sm:px-6 sm:py-3 text-sm gap-2'
+        : size === 'lg'
+          ? 'min-h-[50px] px-7 py-3.5 text-sm sm:text-base gap-2.5'
+          : 'min-h-[48px] px-6 py-3 text-sm gap-2';
+
+  const iconClasses =
+    size === 'hero' || size === 'sm'
+      ? 'h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-105'
+      : 'h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105';
 
   const widthClasses = fullWidthMobile ? 'w-full sm:w-auto' : '';
 
@@ -44,9 +51,9 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
-      className={`group inline-flex items-center justify-center rounded-xl bg-[#25D366] font-semibold tracking-wide text-white whitespace-nowrap shrink-0 shadow-[0_10px_28px_-10px_rgba(37,211,102,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#20bd5a] hover:shadow-[0_14px_34px_-10px_rgba(37,211,102,0.58)] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] ${sizeClasses} ${widthClasses} ${className}`}
+      className={`group inline-flex items-center justify-center rounded-xl bg-[#25D366] font-semibold tracking-wide text-white whitespace-nowrap shrink-0 shadow-[0_8px_22px_-8px_rgba(37,211,102,0.42)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#20bd5a] hover:shadow-[0_12px_28px_-8px_rgba(37,211,102,0.55)] active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] ${sizeClasses} ${widthClasses} ${className}`}
     >
-      <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105" />
+      <WhatsAppIcon className={iconClasses} />
       <span>WhatsApp</span>
     </a>
   );
@@ -90,7 +97,7 @@ export function InstagramIcon({ className = 'h-5 w-5 shrink-0' }: { className?: 
 export function InstagramAccess({ className = '' }: { className?: string }) {
   const url = INSTAGRAM_URL.trim();
   const baseClasses =
-    'group inline-flex min-h-[40px] items-center gap-2.5 rounded-xl border border-white/10 bg-[#141210]/90 px-4 py-2 text-xs font-medium tracking-wide text-[#F5F2EB]/90 whitespace-nowrap transition-all duration-200 hover:border-white/25 hover:bg-[#1C1916] hover:text-white sm:text-sm';
+    'group inline-flex min-h-[40px] items-center gap-2.5 rounded-xl border border-white/10 bg-[#141210]/90 px-4 py-2 text-xs font-medium tracking-wide text-[#F5F2EB]/90 whitespace-nowrap transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-white/25 hover:bg-[#1C1916] hover:text-white active:translate-y-0 active:scale-[0.98] sm:text-sm';
 
   if (url) {
     return (

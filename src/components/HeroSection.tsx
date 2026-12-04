@@ -37,37 +37,41 @@ export function HeroSection() {
         });
 
         tl.from('[data-hero-kicker]', {
-          y: 16,
+          y: 14,
           opacity: 0,
-          duration: 0.6,
+          duration: 0.65,
+          clearProps: 'transform,opacity',
         })
           .from(
             '[data-hero-title-line]',
             {
-              y: 34,
+              yPercent: 105,
               opacity: 0,
-              duration: 0.78,
-              stagger: 0.1,
+              duration: 0.85,
+              stagger: 0.11,
+              clearProps: 'transform,opacity',
             },
-            '-=0.38'
+            '-=0.4'
           )
           .from(
             '[data-hero-complement]',
             {
-              y: 20,
+              y: 18,
               opacity: 0,
-              duration: 0.65,
+              duration: 0.7,
+              clearProps: 'transform,opacity',
             },
-            '-=0.42'
+            '-=0.5'
           )
           .from(
             '[data-hero-copy]',
             {
-              y: 18,
+              y: 16,
               opacity: 0,
-              duration: 0.65,
+              duration: 0.7,
+              clearProps: 'transform,opacity',
             },
-            '-=0.45'
+            '-=0.48'
           )
           .from(
             '[data-hero-signature]',
@@ -75,17 +79,20 @@ export function HeroSection() {
               y: 12,
               opacity: 0,
               duration: 0.55,
+              clearProps: 'transform,opacity',
             },
-            '-=0.4'
+            '-=0.45'
           )
           .from(
             '[data-hero-cta]',
             {
-              y: 18,
+              y: 14,
+              scale: 0.97,
               opacity: 0,
               duration: 0.6,
+              clearProps: 'transform,opacity',
             },
-            '-=0.28'
+            '-=0.35'
           );
       }, section);
 
@@ -143,11 +150,15 @@ export function HeroSection() {
           </p>
 
           <h1 className="font-display mt-3 text-[clamp(3.25rem,13.5vw,4.6rem)] leading-[0.87] font-bold tracking-[-0.02em] uppercase text-balance lg:mt-5 lg:text-[clamp(4.25rem,6.4vw,6.75rem)]">
-            <span data-hero-title-line className="block text-[#F5F2EB]">
-              Sabor que
+            <span className="block overflow-hidden">
+              <span data-hero-title-line className="block text-[#F5F2EB]">
+                Sabor que
+              </span>
             </span>
-            <span data-hero-title-line className="block text-[#E5A01D]">
-              marca.
+            <span className="block overflow-hidden">
+              <span data-hero-title-line className="block text-[#E5A01D]">
+                marca.
+              </span>
             </span>
           </h1>
 
@@ -176,11 +187,10 @@ export function HeroSection() {
             </span>
           </div>
 
-          <div data-hero-cta className="mt-5 lg:mt-8">
+          <div data-hero-cta className="mt-5 lg:mt-7">
             <WhatsAppButton
               href={whatsappHref}
-              size="lg"
-              fullWidthMobile
+              size="hero"
               ariaLabel="Pedir pelo WhatsApp"
             />
           </div>

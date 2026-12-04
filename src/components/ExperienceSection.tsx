@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const tableParallaxRef = useRef<HTMLDivElement>(null);
   const [tableErr, setTableErr] = useState(false);
   const [salonErr, setSalonErr] = useState(false);
 
@@ -18,20 +19,66 @@ export function ExperienceSection() {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        gsap.utils.toArray<HTMLElement>('[data-exp-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 22,
+        gsap.from('[data-exp-text]', {
+          y: 20,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '[data-exp-text-group]',
+            start: 'top 90%',
+            once: true,
+          },
+        });
+
+        gsap.utils.toArray<HTMLElement>('[data-exp-figure]').forEach((fig) => {
+          gsap.from(fig, {
+            y: 24,
             opacity: 0,
-            duration: 0.7,
-            ease: 'power2.out',
+            duration: 0.8,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
-              trigger: el,
+              trigger: fig,
               start: 'top 90%',
               once: true,
             },
           });
+
+          const img = fig.querySelector('[data-exp-photo]');
+          if (img) {
+            gsap.from(img, {
+              scale: 1.06,
+              duration: 1.0,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: fig,
+                start: 'top 90%',
+                once: true,
+              },
+            });
+          }
         });
+
+        if (tableParallaxRef.current && window.innerWidth >= 1024) {
+          gsap.fromTo(
+            tableParallaxRef.current,
+            { yPercent: -2.5 },
+            {
+              yPercent: 3.5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: tableParallaxRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
       }, section);
 
       return () => ctx.revert();
@@ -56,26 +103,41 @@ export function ExperienceSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-10">
           {/* Texto e Identidade (1º no mobile; Direita superior no desktop) */}
           <div
-            data-exp-reveal
+            data-exp-text-group
             className="space-y-5 pt-1 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pl-4"
           >
-            <p className="text-xs font-medium tracking-[0.26em] text-[#E5A01D] uppercase">
+            <p
+              data-exp-text
+              className="text-xs font-medium tracking-[0.26em] text-[#E5A01D] uppercase"
+            >
               Identidade e Ambiente
             </p>
 
-            <h2 className="font-display text-[clamp(3rem,6.5vw,5.25rem)] leading-[0.88] font-bold tracking-tight text-[#F5F2EB] uppercase">
+            <h2
+              data-exp-text
+              className="font-display text-[clamp(3rem,6.5vw,5.25rem)] leading-[0.88] font-bold tracking-tight text-[#F5F2EB] uppercase"
+            >
               A JOTA&apos;S
             </h2>
 
-            <p className="font-display max-w-xl text-[clamp(1.65rem,2.7vw,2.5rem)] leading-[1.08] font-semibold tracking-wide text-[#F5F2EB]/95 uppercase text-balance">
+            <p
+              data-exp-text
+              className="font-display max-w-xl text-[clamp(1.65rem,2.7vw,2.5rem)] leading-[1.08] font-semibold tracking-wide text-[#F5F2EB]/95 uppercase text-balance"
+            >
               Mais que escolher um lanche, é aproveitar o momento.
             </p>
 
-            <p className="max-w-[44ch] text-sm leading-relaxed text-[#A8A095] sm:text-base">
+            <p
+              data-exp-text
+              className="max-w-[44ch] text-sm leading-relaxed text-[#A8A095] sm:text-base"
+            >
               Conheça um pouco do universo {BRAND_INFO.name}.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium tracking-[0.2em] text-[#A8A095] uppercase">
+            <div
+              data-exp-text
+              className="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium tracking-[0.2em] text-[#A8A095] uppercase"
+            >
               <span aria-hidden="true" className="h-px w-8 bg-[#E5A01D]" />
               <span className="text-[#E5A01D]">{BRAND_INFO.slogan}</span>
               <span aria-hidden="true">·</span>
@@ -85,24 +147,30 @@ export function ExperienceSection() {
 
           {/* Fotografia Principal — Mesa Completa (2º no mobile; Esquerda cheia no desktop) */}
           <figure
-            data-exp-reveal
-            className="flex flex-col space-y-3 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:row-span-2"
+            data-exp-figure
+            className="group flex flex-col space-y-3 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:row-span-2"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#0A0908] lg:aspect-auto lg:min-h-[620px] lg:flex-1">
-              {!tableErr ? (
-                <img
-                  src="/assets/aistudio/unnamed__5__9cbf4747.webp"
-                  alt="Mesa da JOTA'S Burger com dois hambúrgueres artesanais, anéis de cebola, maionese da casa e bebidas"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  onError={() => setTableErr(true)}
-                  className="h-full w-full object-cover object-[50%_88%]"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#0A0908] text-sm text-[#A8A095]">
-                  Mesa JOTA&apos;S Burger
-                </div>
-              )}
+              <div
+                ref={tableParallaxRef}
+                className="relative h-full w-full lg:absolute lg:inset-x-0 lg:-top-[3%] lg:h-[106%]"
+              >
+                {!tableErr ? (
+                  <img
+                    data-exp-photo
+                    src="/assets/aistudio/unnamed__5__9cbf4747.webp"
+                    alt="Mesa da JOTA'S Burger com dois hambúrgueres artesanais, anéis de cebola, maionese da casa e bebidas"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={() => setTableErr(true)}
+                    className="h-full w-full object-cover object-[50%_88%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-[#0A0908] text-sm text-[#A8A095]">
+                    Mesa JOTA&apos;S Burger
+                  </div>
+                )}
+              </div>
 
               <div
                 aria-hidden="true"
@@ -122,18 +190,19 @@ export function ExperienceSection() {
 
           {/* Fotografia Complementar — Salão e Serviço (3º no mobile; Direita inferior no desktop) */}
           <figure
-            data-exp-reveal
-            className="space-y-3 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-end lg:pl-4"
+            data-exp-figure
+            className="group space-y-3 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-end lg:pl-4"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0A0908]">
               {!salonErr ? (
                 <img
+                  data-exp-photo
                   src="/assets/aistudio/unnamed__2__6225f932.webp"
                   alt="Mesa preparada no salão da JOTA'S Burger com porção, molho cheddar, embalagem e área de atendimento ao fundo"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   onError={() => setSalonErr(true)}
-                  className="h-full w-full object-cover object-[50%_38%]"
+                  className="h-full w-full object-cover object-[50%_38%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-[#0A0908] text-sm text-[#A8A095]">

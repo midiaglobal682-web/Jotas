@@ -21,12 +21,13 @@ export function HighlightsSection() {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        gsap.utils.toArray<HTMLElement>('[data-hl-reveal]').forEach((el) => {
+        gsap.utils.toArray<HTMLElement>('[data-hl-reveal]').forEach((el, idx) => {
           gsap.from(el, {
-            y: 26,
+            y: 24,
             opacity: 0,
             duration: 0.75,
-            ease: 'power2.out',
+            delay: idx === 0 ? 0 : 0.05,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
@@ -40,7 +41,7 @@ export function HighlightsSection() {
           gsap.from(img, {
             scale: 1.06,
             opacity: 0,
-            duration: 0.95,
+            duration: 1.0,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -122,7 +123,7 @@ export function HighlightsSection() {
             data-hl-reveal
             className="flex flex-col lg:col-span-7"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#141210] sm:aspect-[5/5] lg:aspect-auto lg:min-h-[640px] lg:flex-1">
+            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#141210] sm:aspect-[5/5] lg:aspect-auto lg:min-h-[640px] lg:flex-1">
               <div
                 ref={parallaxBurgerRef}
                 className="relative h-full w-full lg:absolute lg:inset-x-0 lg:-top-[4%] lg:h-[108%]"
@@ -135,7 +136,7 @@ export function HighlightsSection() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     onError={() => setBurgerErr(true)}
-                    className="h-full w-full object-cover object-[55%_60%]"
+                    className="h-full w-full object-cover object-[55%_60%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[#141210] text-sm text-[#A8A095]">
@@ -171,7 +172,7 @@ export function HighlightsSection() {
           {/* Destaque Secundário — Porções (Batata + Anéis de Cebola) */}
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             {/* Batata com molho especial e bacon crocante (protagonista entre porções) */}
-            <div data-hl-reveal className="space-y-4">
+            <div data-hl-reveal className="group space-y-4">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#141210]">
                 {!friesErr ? (
                   <img
@@ -181,7 +182,7 @@ export function HighlightsSection() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     onError={() => setFriesErr(true)}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[#141210] text-sm text-[#A8A095]">
@@ -211,7 +212,7 @@ export function HighlightsSection() {
             {/* Anéis de Cebola */}
             <div
               data-hl-reveal
-              className="grid items-center gap-5 border-t border-white/[0.08] pt-8 sm:grid-cols-12"
+              className="group grid items-center gap-5 border-t border-white/[0.08] pt-8 sm:grid-cols-12"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#141210] sm:col-span-6">
                 {!onionErr ? (
@@ -222,7 +223,7 @@ export function HighlightsSection() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     onError={() => setOnionErr(true)}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-[#141210] text-sm text-[#A8A095]">
@@ -263,7 +264,7 @@ export function HighlightsSection() {
           <a
             href="#cardapio"
             onClick={handleExploreMenu}
-            className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-[#E5A01D] bg-transparent px-7 py-3.5 text-sm font-bold tracking-wider text-[#E5A01D] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#E5A01D] hover:text-[#0A0908] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D] sm:w-auto"
+            className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#E5A01D] bg-transparent px-7 py-3.5 text-sm font-bold tracking-wider text-[#E5A01D] uppercase whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E5A01D] hover:text-[#0A0908] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5A01D] sm:w-auto"
           >
             <span>Explorar cardápio</span>
             <ArrowUp
