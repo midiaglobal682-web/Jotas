@@ -1,0 +1,6 @@
+{
+  "name": "JOTA'S Burger — Gourmet Experience",
+  "description": "Landing page gastronômica premium da hamburgueria JOTA'S Burger em Sabaúna, Mogi das Cruzes – SP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
