@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BRAND_INFO, buildWhatsAppLink } from '../data/jotasData';
-import { WhatsAppButton } from './SocialButtons';
+import { BRAND_INFO } from '../data/jotasData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,17 +81,6 @@ export function HeroSection() {
               clearProps: 'transform,opacity',
             },
             '-=0.45'
-          )
-          .from(
-            '[data-hero-cta]',
-            {
-              y: 14,
-              scale: 0.97,
-              opacity: 0,
-              duration: 0.6,
-              clearProps: 'transform,opacity',
-            },
-            '-=0.35'
           );
       }, section);
 
@@ -101,8 +89,6 @@ export function HeroSection() {
 
     return () => mm.revert();
   }, []);
-
-  const whatsappHref = buildWhatsAppLink();
 
   return (
     <section
@@ -185,14 +171,6 @@ export function HeroSection() {
             <span className="text-[11px] font-semibold tracking-[0.28em] text-[#E5A01D] uppercase lg:text-xs lg:tracking-[0.3em]">
               Gourmet Experience
             </span>
-          </div>
-
-          <div data-hero-cta className="mt-5 lg:mt-7">
-            <WhatsAppButton
-              href={whatsappHref}
-              size="hero"
-              ariaLabel="Pedir pelo WhatsApp"
-            />
           </div>
         </div>
       </div>
